@@ -22,8 +22,8 @@ SCRATCH="${ZMEET_SCRATCH:-$ROOT/.build}"
 
 # App version (also stamped into the appcast on release).
 # Single source of truth: release.sh asserts its version argument matches this.
-VERSION="${ZMEET_VERSION:-1.19.4}"
-BUILD="${ZMEET_BUILD:-37}"
+VERSION="${ZMEET_VERSION:-1.19.5}"
+BUILD="${ZMEET_BUILD:-38}"
 
 # Sparkle auto-update: appcast feed URL + EdDSA public key (private key is in the
 # login keychain via generate_keys).
