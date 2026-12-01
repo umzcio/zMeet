@@ -381,3 +381,14 @@ public struct ZMeetConfig: Codable, Equatable, Sendable {
         )
     }
 }
+
+extension MeetingSession {
+    /// What Reveal in Finder should select: the note once it exists, else the transcript, else
+    /// the audio, else the meeting's folder. A meeting that is still being processed has no
+    /// note yet, so revealing only `notePath` did nothing until processing finished.
+    public func revealPath(fileExists: (String) -> Bool) -> String? {
+        let folder = (audioPath as NSString).deletingLastPathComponent
+        let candidates = [notePath, transcriptPath, audioPath, folder.isEmpty ? nil : folder]
+        return candidates.compactMap { $0 }.first { !$0.isEmpty && fileExists($0) }
+    }
+}

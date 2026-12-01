@@ -993,7 +993,10 @@ final class AppState: ObservableObject {
     }
 
     func revealNote(_ session: MeetingSession) {
-        guard let path = session.notePath else { return }
+        guard let path = session.revealPath(fileExists: { FileManager.default.fileExists(atPath: $0) }) else {
+            openOutputFolder()
+            return
+        }
         NSWorkspace.shared.selectFile(path, inFileViewerRootedAtPath: "")
     }
 
